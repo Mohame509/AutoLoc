@@ -1,8 +1,9 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,27 +13,24 @@ public class ReservationService {
 
     private final ReservationRepository reservationRepository;
 
+    @Autowired
     public ReservationService(ReservationRepository reservationRepository) {
         this.reservationRepository = reservationRepository;
     }
 
-    public Reservation create(Reservation reservation) {
-        return reservationRepository.save(reservation);
-    }
-
-    public Reservation update(Reservation reservation) {
-        return reservationRepository.save(reservation);
-    }
-
-    public List<Reservation> findAll() {
+    public List<Reservation> getAllReservations() {
         return reservationRepository.findAll();
     }
 
-    public Optional<Reservation> findById(Long id) {
+    public Optional<Reservation> getReservationById(Long id) {
         return reservationRepository.findById(id);
     }
 
-    public void deleteById(Long id) {
+    public Reservation createOrUpdateReservation(Reservation reservation) {
+        return reservationRepository.save(reservation);
+    }
+
+    public void deleteReservation(Long id) {
         reservationRepository.deleteById(id);
     }
 }

@@ -1,32 +1,29 @@
 package tn.esprit.autoloc.domain;
 
 import jakarta.persistence.*;
-import lombok.*;
-import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Table(name = "employe")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-public class Employe implements Serializable {
-
+public class Employe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEmploye;
 
-    @Column(nullable = false, length = 50)
     private String nom;
-
-    @Column(nullable = false, length = 50)
     private String prenom;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private RoleEmploye role;
 
-    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinColumn(name = "id_agence")
+    @ManyToOne
+    @JoinColumn(name = "idAgence")
     private Agence agence;
 }

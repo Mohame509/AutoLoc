@@ -1,36 +1,35 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.*;
-import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.List;
 
 @Entity
+@Table(name = "agence")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-public class Agence implements Serializable {
-
+public class Agence {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idAgence;
 
-    @Column(nullable = false, length = 100)
     private String nom;
-
-    @Column(nullable = false)
     private String ville;
-
-    @Column(nullable = false)
     private String adresse;
-
     private String telephone;
 
-    @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
+    @JsonIgnore
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private List<Vehicule> vehicules;
 
-    @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
+    @JsonIgnore
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private List<Employe> employes;
 }
