@@ -1,7 +1,10 @@
 package tn.esprit.autoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -19,4 +22,12 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 3 : Equals sur Enum (findByStatut)
     List<Vehicule> findByStatut(StatutVehicule statut);
+
+    // Afficher les véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    // Compter le nombre de véhicules de chaque agence
+    @Query("SELECT a.idAgence, COUNT(v) FROM Agence a LEFT JOIN Vehicule v ON v.agence = a GROUP BY a.idAgence")
+    List<Object[]> countVehiculesByAgence();
 }
